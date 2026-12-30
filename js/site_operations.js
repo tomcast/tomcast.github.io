@@ -8,7 +8,7 @@ function changePageTitle() {
         "is wondering if you notice this",
         "likes ducks",
         "is playing Animal Crossing",
-        "doesn't like Kyle Busch",
+        "drives a green Subaru Outback",
         "doesn't like you",
         "loves Red Bull",
         "is not James Acaster",
