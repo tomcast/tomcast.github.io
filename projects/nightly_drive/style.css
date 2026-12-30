@@ -1,0 +1,356 @@
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: #1b1e2b;
+  color: #8f96b3;
+  font-family: system-ui, sans-serif;
+}
+
+#road {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* game.js positions the car by the bottom center (its tires), using transform. */
+#car {
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* game.js sets the width */
+  transform-origin: bottom center;
+  user-select: none;
+}
+
+#car img {
+  display: block;
+  width: 100%;
+}
+
+/* Lit brake lights and turn signals, stacked on the car and hidden until needed. */
+.car-light {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+}
+
+.braking #car-braking {
+  visibility: visible;
+}
+
+.turning-left #car-left,
+.turning-right #car-right {
+  animation: turn-signal 0.7s steps(1) infinite;
+}
+
+@keyframes turn-signal {
+  0% { visibility: visible; }
+  50%, 100% { visibility: hidden; }
+}
+
+#help {
+  position: absolute;
+  top: 12px;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* On narrower windows, keep the help text clear of the radio. */
+@media (max-width: 1120px) {
+  #help {
+    left: 16px;
+    width: calc(100% - 340px);
+    text-align: left;
+  }
+}
+
+/* game.js fills #car-list with one button per car. */
+#menu {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  background: rgb(18 20 30 / 85%);
+  text-align: center;
+}
+
+#menu[hidden] {
+  display: none;
+}
+
+#menu h1,
+#menu p {
+  margin: 0;
+}
+
+#menu h1 {
+  color: #f4f1e6;
+}
+
+#car-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+
+#car-list button {
+  padding: 24px;
+  border: 3px solid #343849;
+  border-radius: 12px;
+  background: #242838;
+  color: #f4f1e6;
+  font: inherit;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+#car-list button:hover {
+  background: #2f3449;
+}
+
+#car-list button:focus {
+  border-color: #f0dfa0;
+  outline: none;
+}
+
+#car-list img {
+  display: block;
+  width: min(200px, 30vw);
+  margin-bottom: 16px;
+}
+
+/* ---- Car radio ---- */
+#radio {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap; /* puts the climate controls on their own row */
+  align-items: center;
+  gap: 10px;
+  width: min(290px, calc(100vw - 32px));
+  padding: 10px;
+  border: 2px solid #ff71ce;
+  border-radius: 8px;
+  background: linear-gradient(120deg, #3b1d6e, #7a2a8c 55%, #1c6f94);
+  box-shadow: 0 0 16px rgb(255 113 206 / 45%), inset 0 1px 0 rgb(255 255 255 / 30%);
+}
+
+#radio[hidden] {
+  display: none;
+}
+
+.knob {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border: 2px solid #0b0c12;
+  border-radius: 50%;
+  /* Pointer line on top of the metal */
+  background:
+    linear-gradient(#01cdfe, #01cdfe) center 3px / 2px 9px no-repeat,
+    radial-gradient(circle at 35% 30%, #6b7090, #1b1e2b 70%);
+}
+
+#radio-center {
+  flex: 1;
+  min-width: 0; /* lets long track names shorten */
+}
+
+#radio-buttons {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+#radio-buttons button {
+  flex: 1;
+  height: 24px;
+  padding: 0;
+  border: 2px solid #0b0c12;
+  border-radius: 4px;
+  background: linear-gradient(#4a4f6e, #242838);
+  color: #05d9e8;
+  cursor: pointer;
+}
+
+#radio-buttons button:hover {
+  color: #ff9de0;
+}
+
+#radio-buttons button:active {
+  background: #1b1e2b;
+}
+
+#radio-buttons button:focus-visible {
+  outline: 2px solid #f0dfa0;
+}
+
+#radio-buttons svg {
+  display: block;
+  height: 10px;
+  margin: auto;
+  fill: currentColor;
+}
+
+/* The middle button shows what pressing it will do. */
+.pause-icon,
+.playing .play-icon {
+  display: none;
+}
+
+.playing .pause-icon {
+  display: inline;
+}
+
+#climate {
+  flex: 0 0 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  box-sizing: border-box;
+  padding-top: 8px;
+  border-top: 2px solid rgb(11 12 18 / 60%);
+  color: #f4f1e6;
+  font-size: 10px;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.climate-knob {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+}
+
+.climate-knob .knob {
+  width: 22px;
+  height: 22px;
+}
+
+.climate-knob:nth-child(1) .knob {
+  transform: rotate(-50deg);
+}
+
+.climate-knob:nth-child(3) .knob {
+  transform: rotate(70deg);
+}
+
+/* Cold to hot marking around the temperature knob */
+.climate-knob .temperature {
+  border-color: #01cdfe #ff4d4d #ff4d4d #01cdfe;
+}
+
+/* The top strip is an indicator light. */
+.climate-button {
+  box-sizing: border-box;
+  width: 36px;
+  padding: 7px 0 4px;
+  border: 2px solid #0b0c12;
+  border-radius: 4px;
+  background:
+    linear-gradient(#5b6078, #5b6078) center 3px / 14px 2px no-repeat,
+    linear-gradient(#4a4f6e, #242838);
+  text-align: center;
+}
+
+.climate-button.on {
+  background:
+    linear-gradient(#ffa31a, #ffa31a) center 3px / 14px 2px no-repeat,
+    linear-gradient(#4a4f6e, #242838);
+}
+
+#radio-screen {
+  padding: 6px 10px 8px;
+  border: 2px solid #0b0c12;
+  border-radius: 4px;
+  /* Scan lines over a dark display */
+  background:
+    repeating-linear-gradient(transparent 0 2px, rgb(0 0 0 / 30%) 2px 3px),
+    #120b2e;
+  color: #05d9e8;
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.radio-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11px;
+}
+
+#radio-clock {
+  font-size: 13px;
+  text-shadow: 0 0 6px #05d9e8;
+}
+
+#radio-track {
+  overflow: hidden;
+  margin: 2px 0 6px;
+  color: #ff9de0;
+  font-size: 17px;
+  text-overflow: ellipsis;
+  text-shadow: 0 0 8px #ff71ce;
+  white-space: nowrap;
+}
+
+#radio-bars {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+}
+
+#radio-bars i {
+  flex: 1;
+  height: 100%;
+  background: linear-gradient(#ff71ce, #01cdfe);
+  transform: scaleY(0.12);
+  transform-origin: bottom;
+}
+
+/* The bars are decorative: they loop while music plays, rather than follow it. */
+.playing #radio-bars i {
+  animation: radio-bar 0.9s steps(6) infinite alternate;
+}
+
+.playing #radio-bars i:nth-child(3n + 1) {
+  animation-duration: 0.6s;
+}
+
+.playing #radio-bars i:nth-child(4n + 2) {
+  animation-duration: 0.75s;
+  animation-delay: -0.4s;
+}
+
+.playing #radio-bars i:nth-child(5n + 3) {
+  animation-duration: 0.5s;
+  animation-delay: -0.2s;
+}
+
+@keyframes radio-bar {
+  from { transform: scaleY(0.15); }
+  to { transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .playing #radio-bars i {
+    animation: none;
+    transform: scaleY(0.5);
+  }
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nightly Drive</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="road"></canvas>
+  <div id="car" hidden>
+    <img id="car-normal" alt="">
+    <img id="car-braking" class="car-light" alt="">
+    <img id="car-left" class="car-light" alt="">
+    <img id="car-right" class="car-light" alt="">
+  </div>
+  <p id="help" hidden>WASD or arrow keys to move &middot; Space to start the road &middot; Shift to stop &middot; R to reset</p>
+  <section id="radio" aria-label="Car radio" hidden>
+    <span class="knob"></span>
+    <div id="radio-center">
+      <div id="radio-screen">
+        <div class="radio-row"><span id="radio-clock"></span><span>Stereo</span></div>
+        <div id="radio-track">Ready</div>
+        <div class="radio-row">
+          <div id="radio-bars" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <span id="radio-time">0:00</span>
+        </div>
+      </div>
+      <div id="radio-buttons">
+        <button id="radio-previous" type="button" aria-label="Previous track" title="Previous track">
+          <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M1 0h2v10H1z M9 0v10L3 5z M15 0v10L9 5z"/></svg>
+        </button>
+        <button id="radio-play" type="button" aria-label="Play" title="Play">
+          <svg viewBox="0 0 16 10" aria-hidden="true">
+            <path class="play-icon" d="M4 0v10l9-5z"/>
+            <path class="pause-icon" d="M4 0h3v10H4z M9 0h3v10H9z"/>
+          </svg>
+        </button>
+        <button id="radio-next" type="button" aria-label="Next track" title="Next track">
+          <svg viewBox="0 0 16 10" aria-hidden="true"><path d="M13 0h2v10h-2z M7 0v10l6-5z M1 0v10l6-5z"/></svg>
+        </button>
+      </div>
+    </div>
+    <span class="knob"></span>
+    <!-- Climate controls: just for looks -->
+    <div id="climate" aria-hidden="true">
+      <span class="climate-knob"><span class="knob"></span>Fan</span>
+      <span class="climate-knob"><span class="knob temperature"></span>Temp</span>
+      <span class="climate-knob"><span class="knob"></span>Vent</span>
+      <span class="climate-button on">A/C</span>
+      <span class="climate-button">Def</span>
+      <span class="climate-button">Rec</span>
+    </div>
+  </section>
+  <div id="menu">
+    <h1>Choose your car</h1>
+    <div id="car-list"></div>
+    <p>Click a car, or use the left and right keys and press Enter</p>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
