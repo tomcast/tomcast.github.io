@@ -1,4 +1,5 @@
 //This script is for testing on a local machine only.
+//add this to git ignore
 
 var express = require('express');
 var app = express();
