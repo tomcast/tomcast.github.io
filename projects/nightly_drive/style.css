@@ -59,6 +59,9 @@ body {
   margin: 0;
   text-align: center;
   font-size: 14px;
+  /* Readable over both the day and night sky */
+  color: #f4f1e6;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 80%);
 }
 
 /* On narrower windows, keep the help text clear of the radio. */
@@ -239,15 +242,85 @@ body {
   height: 22px;
 }
 
-.climate-knob:nth-child(1) .knob {
-  transform: rotate(-50deg);
+/* The vent knob picks the engine sound. game.js turns it and adds the notches. */
+#vent {
+  position: relative;
+  padding: 0 8px; /* room for the notches, and a wider click area */
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-transform: inherit;
+  cursor: pointer;
 }
 
-.climate-knob:nth-child(3) .knob {
-  transform: rotate(70deg);
+#vent:focus-visible {
+  outline: 2px solid #f0dfa0;
 }
 
-/* Cold to hot marking around the temperature knob */
+#vent .knob {
+  transition: transform 0.12s ease-out;
+}
+
+/* Each notch starts above the knob and turns around the knob's center. */
+.notch {
+  position: absolute;
+  top: -5px;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: 4px;
+  background: #0b0c12;
+  transform-origin: 1px 18px; /* knob: 22px plus 2px borders, so its center is 13px down */
+}
+
+.notch.on {
+  background: #ffa31a;
+  box-shadow: 0 0 4px #ffa31a;
+}
+
+/* Fan and temperature turn smoothly. Only the pointer line turns, so the metal's
+   shine and the temperature ring stay still. */
+.turnable {
+  cursor: grab;
+  touch-action: none; /* a touch turns the knob instead of scrolling */
+}
+
+.turnable:active {
+  cursor: grabbing;
+}
+
+.turnable:focus-visible {
+  outline: 2px solid #f0dfa0;
+}
+
+.turnable .knob {
+  position: relative;
+  background: radial-gradient(circle at 35% 30%, #6b7090, #1b1e2b 70%);
+}
+
+.turnable .knob::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: 9px;
+  background: #01cdfe;
+  transform: rotate(var(--angle, 0deg)); /* set by game.js */
+  transform-origin: 1px 8px; /* the knob's center */
+}
+
+/* The fan's pointer lights up when the fan is on. */
+#fan .knob::before {
+  box-shadow: 0 0 5px 1px #01cdfe;
+}
+
+#fan.off .knob::before {
+  background: #2c5566;
+  box-shadow: none;
+}
+
+/* The temperature knob sets the time of day: red is day and blue is night. */
 .climate-knob .temperature {
   border-color: #01cdfe #ff4d4d #ff4d4d #01cdfe;
 }
@@ -262,10 +335,18 @@ body {
   background:
     linear-gradient(#5b6078, #5b6078) center 3px / 14px 2px no-repeat,
     linear-gradient(#4a4f6e, #242838);
+  color: inherit;
+  font: inherit;
   text-align: center;
+  text-transform: inherit;
+  cursor: pointer;
 }
 
-.climate-button.on {
+.climate-button:focus-visible {
+  outline: 2px solid #f0dfa0;
+}
+
+.climate-button[aria-pressed="true"] {
   background:
     linear-gradient(#ffa31a, #ffa31a) center 3px / 14px 2px no-repeat,
     linear-gradient(#4a4f6e, #242838);

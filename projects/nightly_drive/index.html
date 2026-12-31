@@ -44,14 +44,15 @@
       </div>
     </div>
     <span class="knob"></span>
-    <!-- Climate controls: just for looks -->
-    <div id="climate" aria-hidden="true">
-      <span class="climate-knob"><span class="knob"></span>Fan</span>
-      <span class="climate-knob"><span class="knob temperature"></span>Temp</span>
-      <span class="climate-knob"><span class="knob"></span>Vent</span>
-      <span class="climate-button on">A/C</span>
-      <span class="climate-button">Def</span>
-      <span class="climate-button">Rec</span>
+    <!-- Climate controls: Fan sets the fan noise, Temp the time of day, Vent the engine sound, and the buttons the scenery -->
+    <div id="climate">
+      <span id="fan" class="climate-knob turnable" role="slider" tabindex="0" aria-label="Fan" aria-valuemin="0" aria-valuemax="100"><span class="knob"></span>Fan</span>
+      <span id="temp" class="climate-knob turnable" role="slider" tabindex="0" aria-label="Temp: time of day" aria-valuemin="0" aria-valuemax="24"><span class="knob temperature"></span>Temp</span>
+      <!-- game.js adds the notches -->
+      <button id="vent" class="climate-knob" type="button"><span class="knob"></span>Vent</button>
+      <button class="climate-button" type="button" data-scenery="mountains" aria-pressed="true" aria-label="A/C: mountain scenery" title="Mountain scenery">A/C</button>
+      <button class="climate-button" type="button" data-scenery="city" aria-pressed="false" aria-label="Def: city scenery" title="City scenery">Def</button>
+      <button class="climate-button" type="button" data-scenery="beach" aria-pressed="false" aria-label="Rec: beach scenery" title="Beach scenery">Rec</button>
     </div>
   </section>
   <div id="menu">
@@ -59,6 +60,9 @@
     <div id="car-list"></div>
     <p>Click a car, or use the left and right keys and press Enter</p>
   </div>
+  <script src="shared.js"></script>
+  <script src="city.js"></script>
+  <script src="beach.js"></script>
   <script src="game.js"></script>
 </body>
 </html>
