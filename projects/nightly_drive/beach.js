@@ -1,6 +1,6 @@
 // The beach scenery: a coast road with the sea on the left, and palms, marble
 // columns and a few plain white houses on the sand.
-// It uses drawing helpers from shared.js and game.js. Positions and heights are
+// It uses drawing helpers from shared.js. Positions and heights are
 // explained in shared.js.
 
 const BEACH_COLORS = {
@@ -62,17 +62,28 @@ const ISLANDS = [
   { x: 0.72, width: 0.34, height: 0.12, houses: [0.3, 0.45] },
 ];
 
-function drawBeach(width, height, horizon, colors) {
-  drawSky(width, horizon, colors);
-  drawClouds(width, horizon, colors);
-  drawIslands(width, horizon, colors);
-  drawSea(width, height, horizon, colors);
-  drawSand(colors);
+function drawBeachBackdrop(colors) {
+  drawSky(colors);
+  drawClouds(colors);
+  drawIslands(colors);
+
+  const water = ctx.createLinearGradient(0, view.horizon, 0, view.height);
+  water.addColorStop(0, colors.seaFar);
+  water.addColorStop(0.35, colors.sea);
+  water.addColorStop(1, colors.sea);
+  ctx.fillStyle = water;
+  ctx.fillRect(0, view.horizon, view.width, view.ground); // also covers the sun below the horizon
+}
+
+function drawBeachRoad(colors) {
+  const time = performance.now() / 1000;
+  drawWaves(time, colors);
+  drawSand(time, colors);
   drawPromenade(colors);
   strip(1, Infinity, -1, 1, colors.asphalt);
   drawMarkings(colors);
   ctx.globalAlpha = 0.6;
-  drawHaze(width, height, horizon, colors.haze);
+  drawHaze(colors.haze);
 
   // Far to near, so closer things cover the ones behind.
   const firstSpot = Math.floor(road.distance / SPOT_LENGTH);
@@ -86,7 +97,8 @@ function drawBeach(width, height, horizon, colors) {
 }
 
 // Flat-bottomed clouds, each built from a bar and two bumps
-function drawClouds(width, horizon, colors) {
+function drawClouds(colors) {
+  const { width, horizon } = view;
   ctx.fillStyle = colors.cloud;
   ctx.globalAlpha = 0.55;
   for (const cloud of CLOUDS) {
@@ -103,7 +115,8 @@ function drawClouds(width, horizon, colors) {
   ctx.globalAlpha = 1;
 }
 
-function drawIslands(width, horizon, colors) {
+function drawIslands(colors) {
+  const { width, horizon } = view;
   for (const island of ISLANDS) {
     const left = island.x * width;
     const length = island.width * width;
@@ -128,20 +141,13 @@ function drawIslands(width, horizon, colors) {
   }
 }
 
-function drawSea(width, height, horizon, colors) {
-  const water = ctx.createLinearGradient(0, horizon, 0, height);
-  water.addColorStop(0, colors.seaFar);
-  water.addColorStop(0.35, colors.sea);
-  water.addColorStop(1, colors.sea);
-  ctx.fillStyle = water;
-  ctx.fillRect(0, horizon, width, height - horizon); // also covers the sun below the horizon
-
+function drawWaves(time, colors) {
+  const { height, horizon } = view;
   drawDashes(SHORE_LEFT - 0.2, -7, 9, colors.glint, 0.45);
   drawDashes(SHORE_RIGHT + 0.2, 6, 5, colors.glint, 0.45);
 
   // The sun's reflection: short bars that shimmer, spreading out toward the viewer
-  const middle = sunX(width);
-  const time = performance.now() / 1000;
+  const middle = sunX();
   ctx.fillStyle = colors.sunLow;
   for (let row = 0; row < 16; row++) {
     const down = (row + 0.5) / 16;
@@ -157,51 +163,73 @@ function drawSea(width, height, horizon, colors) {
 function drawDashes(from, to, perRow, color, alpha) {
   ctx.fillStyle = color;
   const spacing = 0.4;
-  const firstRow = Math.ceil(road.distance / spacing);
-  for (let row = firstRow; row < firstRow + 34; row++) {
+  for (let row = Math.ceil(road.distance / spacing); ; row++) {
     const distance = 1 + row * spacing - road.distance;
+    if (distance >= 14.5) break; // faded out
     ctx.globalAlpha = alpha * clamp((14.5 - distance) / 8, 0, 1);
+    const y = roadY(distance);
+    const unit = unitSize(distance);
+    const thickness = Math.max(1, 4 / distance);
     for (let i = 0; i < perRow; i++) {
       const random = seededRandom((row % 500) * 17 + i * 3.7 + from);
-      const side = from + ((i + random) / perRow) * (to - from);
-      const [x, y] = roadPoint(side, distance);
-      const length = (0.12 + 0.3 * random) * unitSize(distance);
-      ctx.fillRect(x, y, length, Math.max(1, 4 / distance));
+      const x = roadX(from + ((i + random) / perRow) * (to - from), distance);
+      const length = (0.12 + 0.3 * random) * unit;
+      if (x < view.width && x + length > 0) ctx.fillRect(x, y, length, thickness);
     }
   }
   ctx.globalAlpha = 1;
 }
 
-// The side of the waterline at a distance: it winds along the coast, and washes in
-// and out over time.
-function shoreSide(shore, distance) {
-  const along = distance + road.distance;
-  const wash = 0.03 * Math.sin(performance.now() / 900 + along * 0.4);
-  const bend = 0.08 * Math.sin(along * 0.7) + 0.03 * Math.sin(along * 1.9);
-  // Straighter far away, where the bends would be too close together to draw cleanly
-  return shore + (bend + wash) * Math.min(1, (4 / distance) ** 2);
+// The waterline is drawn through this many points, evenly spaced up the screen.
+const SHORE_STEPS = 70;
+const SHORE_DISTANCES = Array.from({ length: SHORE_STEPS }, (_, i) => 1 / (1 - i / SHORE_STEPS));
+
+// The side of the waterline at each of those points: it winds along the coast, and
+// washes in and out over time.
+function shoreLine(shore, time) {
+  return SHORE_DISTANCES.map((distance) => {
+    const along = distance + road.distance;
+    const wash = 0.03 * Math.sin(time / 0.9 + along * 0.4);
+    const bend = 0.08 * Math.sin(along * 0.7) + 0.03 * Math.sin(along * 1.9);
+    // Straighter far away, where the bends would be too close together to draw cleanly
+    return shore + (bend + wash) * Math.min(1, (4 / distance) ** 2);
+  });
 }
 
-// Fills the ground between two edges, each a function from a distance to a side.
-function fillBetween(edgeA, edgeB, color) {
-  const steps = 70;
-  const distances = Array.from({ length: steps }, (_, i) => 1 / (1 - i / steps)); // even on screen
+// Adds a line to the path that runs beside the waterline, offset by a side amount.
+function addShoreLine(line, offset, backward) {
+  for (let step = 0; step < SHORE_STEPS; step++) {
+    const i = backward ? SHORE_STEPS - 1 - step : step;
+    ctx.lineTo(roadX(line[i] + offset, SHORE_DISTANCES[i]), roadY(SHORE_DISTANCES[i]));
+  }
+}
+
+function fillShoreBand(line, from, to, color) {
   ctx.fillStyle = color;
   ctx.beginPath();
-  addShape(
-    ...distances.map((d) => roadPoint(edgeA(d), d)),
-    ...distances.reverse().map((d) => roadPoint(edgeB(d), d)));
+  addShoreLine(line, from, false);
+  addShoreLine(line, to, true);
   ctx.fill();
 }
 
-function drawSand(colors) {
+function drawSand(time, colors) {
   for (const shore of [SHORE_LEFT, SHORE_RIGHT]) {
     const out = Math.sign(shore); // toward the water
-    const offset = (amount) => (d) => shoreSide(shore, d) + out * amount;
-    fillBetween(() => out, offset(0), colors.sand);
-    fillBetween(offset(-0.13), offset(0), colors.wetSand);
-    fillBetween(offset(-0.01), offset(0.05), colors.foam);
-    fillBetween(offset(0.13), offset(0.155), withAlpha(colors.foam, 0.6)); // the next wave
+    const line = shoreLine(shore, time);
+
+    // Sand from the road's edge to the water
+    ctx.fillStyle = colors.sand;
+    ctx.beginPath();
+    addShoreLine(line, 0, false);
+    ctx.lineTo(...roadPoint(out, SHORE_DISTANCES[SHORE_STEPS - 1]));
+    ctx.lineTo(...roadPoint(out, 1));
+    ctx.fill();
+
+    fillShoreBand(line, -0.13 * out, 0, colors.wetSand);
+    fillShoreBand(line, -0.01 * out, 0.05 * out, colors.foam);
+    ctx.globalAlpha = 0.6;
+    fillShoreBand(line, 0.13 * out, 0.155 * out, colors.foam); // the next wave
+    ctx.globalAlpha = 1;
   }
   drawDashes(-PROMENADE_EDGE, SHORE_LEFT + 0.22, 2, colors.wetSand, 0.5);
   drawDashes(PROMENADE_EDGE, SHORE_RIGHT - 0.3, 6, colors.wetSand, 0.5);
@@ -211,12 +239,16 @@ function drawSand(colors) {
 function drawPromenade(colors) {
   const tile = 0.25;
   const middle = (1 + PROMENADE_EDGE) / 2;
+  // An even mix of the two colors, for where the checks are too small to see
   for (const side of [-1, 1]) {
-    strip(1, Infinity, side, side * PROMENADE_EDGE, mixTiles(colors));
+    strip(1, Infinity, side, side * PROMENADE_EDGE, colors.tileA);
+    ctx.globalAlpha = 0.5;
+    strip(1, Infinity, side, side * PROMENADE_EDGE, colors.tileB);
+    ctx.globalAlpha = 1;
   }
-  const firstRow = Math.floor(road.distance / tile);
-  for (let row = firstRow; row < firstRow + 48; row++) {
+  for (let row = Math.floor(road.distance / tile); ; row++) {
     const start = 1 + row * tile - road.distance;
+    if (start >= 11) break; // faded out
     const near = Math.max(1, start);
     const far = start + tile;
     if (far <= near) continue;
@@ -227,12 +259,6 @@ function drawPromenade(colors) {
     }
   }
   ctx.globalAlpha = 1;
-}
-
-// The two tile colors averaged, for where the checks are too small to see.
-function mixTiles(colors) {
-  const [a, b] = [colors.tileA, colors.tileB].map((color) => color.match(/\d+/g).map(Number));
-  return `rgb(${a.map((value, i) => Math.round((value + b[i]) / 2)).join(" ")})`;
 }
 
 function drawSpot(kind, side, distance, colors) {

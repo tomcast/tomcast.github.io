@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 -42 148 152">
+  <!-- Seen from behind, like the cars, but taller -->
+  <g fill="#0b0c12">
+    <rect x="14" y="76" width="28" height="34" rx="6"/>
+    <rect x="118" y="76" width="28" height="34" rx="6"/>
+  </g>
+  <rect x="6" y="14" width="10" height="20" rx="4" fill="#1b8f96"/>
+  <rect x="144" y="14" width="10" height="20" rx="4" fill="#1b8f96"/>
+  <path d="M12 94V-26Q12 -40 26 -40H134Q148 -40 148 -26V94Z" fill="#27b5bb"/>
+  <path d="M26 -34H134" stroke="#8cecec" stroke-width="3" stroke-linecap="round"/>
+  <!-- Rear doors and windows -->
+  <rect x="24" y="-24" width="52" height="36" rx="5" fill="#8fb8d6"/>
+  <rect x="84" y="-24" width="52" height="36" rx="5" fill="#8fb8d6"/>
+  <path d="M40 -24H56L40 12H26Z" fill="#bfe3ff" opacity="0.5"/>
+  <path d="M80 -28V76" stroke="#1b8f96" stroke-width="2"/>
+  <!-- Pink stripe -->
+  <path d="M12 30H148" stroke="#ff71ce" stroke-width="7"/>
+  <!-- Tail lights -->
+  <rect x="16" y="42" width="12" height="28" rx="3" fill="#b3262e"/>
+  <rect x="132" y="42" width="12" height="28" rx="3" fill="#b3262e"/>
+  <rect x="60" y="54" width="40" height="17" rx="2" fill="#f4f1e6"/>
+  <path d="M67 62.5H93" stroke="#5b6078" stroke-width="4" stroke-dasharray="5 2"/>
+  <rect x="6" y="78" width="148" height="16" rx="7" fill="#2b2f40"/>
+</svg>

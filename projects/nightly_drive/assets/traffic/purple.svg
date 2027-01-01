@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 0 148 110">
+  <!-- Car seen from behind; tires touch the bottom edge, body fills the full width -->
+  <g fill="#0b0c12">
+    <rect x="12" y="74" width="32" height="36" rx="6"/>
+    <rect x="116" y="74" width="32" height="36" rx="6"/>
+  </g>
+  <!-- Mirrors -->
+  <rect x="9" y="37" width="18" height="9" rx="4" fill="#5b2a9c"/>
+  <rect x="133" y="37" width="18" height="9" rx="4" fill="#5b2a9c"/>
+  <!-- Cabin and rear window -->
+  <path d="M22 52 L46 13 Q50 6 58 6 H102 Q110 6 114 13 L138 52 Z" fill="#5b2a9c"/>
+  <path d="M40 46 L55 18 Q57 14 61 14 H99 Q103 14 105 18 L120 46 Z" fill="#8fb8d6"/>
+  <path d="M66 14 H80 L62 46 H46 Z" fill="#bfe3ff" opacity="0.5"/>
+  <!-- Body -->
+  <path d="M8 62 Q8 46 26 46 H134 Q152 46 152 62 V90 H8 Z" fill="#8a4fd8"/>
+  <!-- Spoiler -->
+  <g fill="#42207a">
+    <rect x="34" y="38" width="7" height="12"/>
+    <rect x="119" y="38" width="7" height="12"/>
+    <rect x="16" y="32" width="128" height="8" rx="4"/>
+  </g>
+  <path d="M22 34.5 H138" stroke="#c39bff" stroke-width="2" stroke-linecap="round"/>
+  <!-- Tail lights -->
+  <g fill="#b3262e" stroke="#7a1016" stroke-width="3">
+    <circle cx="24" cy="65" r="7"/>
+    <circle cx="42" cy="65" r="7"/>
+    <circle cx="118" cy="65" r="7"/>
+    <circle cx="136" cy="65" r="7"/>
+  </g>
+  <!-- License plate -->
+  <rect x="60" y="57" width="40" height="17" rx="2" fill="#f4f1e6"/>
+  <path d="M67 65.5 H93" stroke="#5b6078" stroke-width="4" stroke-dasharray="5 2"/>
+  <!-- Bumper and exhausts -->
+  <rect x="6" y="79" width="148" height="15" rx="6" fill="#2b2f40"/>
+  <g fill="#0b0c12" stroke="#9aa0b5" stroke-width="2">
+    <circle cx="70" cy="93" r="5"/>
+    <circle cx="90" cy="93" r="5"/>
+  </g>
+  <!-- Turn signals, unlit -->
+  <g fill="#8a5212">
+    <rect x="12" y="82" width="26" height="8" rx="3"/>
+    <rect x="122" y="82" width="26" height="8" rx="3"/>
+  </g>
+</svg>

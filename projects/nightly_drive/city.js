@@ -1,5 +1,5 @@
 // The city scenery: a neon avenue with towers sliding past on both sides.
-// It uses drawing helpers from shared.js and game.js.
+// It uses drawing helpers from shared.js.
 //
 // Positions and heights are explained in shared.js.
 
@@ -33,6 +33,7 @@ const CITY_COLORS = {
 const NEONS = ["#ff4fc3", "#05d9e8", "#ffd84a", "#a46bff"];
 // Hotel, neon, karaoke, future, cafe, music, radio, anime
 const SIGNS = ["ホテル", "ネオン", "カラオケ", "未来", "カフェ", "音楽", "ラジオ", "アニメ"];
+const SIGN_FONT = 'bold 76px "Yu Gothic", Meiryo, "Hiragino Sans", "Noto Sans CJK JP", sans-serif';
 
 const SLOT_LENGTH = 2; // distance from one building to the next
 const SLOTS_PER_BLOCK = 6; // the last slot in each block is a cross street
@@ -46,12 +47,15 @@ const FRONT_COLUMNS = 6; // windows on the face toward the viewer
 function makeBuilding(seed) {
   const random = (n) => seededRandom(seed * 53 + n);
   const floors = 5 + Math.floor(random(1) * 11);
-  // Picks 0, 1 or 2 for a lit window's color, or -1 for a dark one.
-  const windows = (columns, start) =>
-    Array.from({ length: floors * columns }, (_, i) => {
+  // Lights about half the windows. Returns three lists, one for each window color.
+  const windows = (columns, start) => {
+    const lists = [[], [], []];
+    for (let i = 0; i < floors * columns; i++) {
       const lit = random(start + i);
-      return lit < 0.5 ? Math.floor(lit * 6) : -1;
-    });
+      if (lit < 0.5) lists[Math.floor(lit * 6)].push({ floor: Math.floor(i / columns), column: i % columns });
+    }
+    return lists;
+  };
   return {
     floors,
     height: 0.6 + floors * FLOOR_HEIGHT,
@@ -86,14 +90,19 @@ const SKYLINE = [0, 1].map((row) =>
     };
   }));
 
-function drawCity(width, height, horizon, colors) {
-  drawSky(width, horizon, colors);
-  drawSkyline(width, horizon, colors);
-
+function drawCityBackdrop(colors) {
+  drawSky(colors);
+  drawSkyline(colors);
   ctx.fillStyle = colors.ground; // also covers the sun below the horizon
-  ctx.fillRect(0, horizon, width, height - horizon);
+  ctx.fillRect(0, view.horizon, view.width, view.ground);
+  for (const side of [-1, 1]) {
+    strip(1, Infinity, side, side * (WALK_EDGE + 0.15), colors.walk);
+  }
+}
+
+function drawCityRoad(colors) {
   drawAvenue(colors);
-  drawHaze(width, height, horizon, colors.haze);
+  drawHaze(colors.haze);
 
   // Far to near, so closer things cover the ones behind.
   const firstSlot = Math.floor(road.distance / SLOT_LENGTH);
@@ -114,7 +123,8 @@ function drawCity(width, height, horizon, colors) {
   ctx.globalAlpha = 1;
 }
 
-function drawSkyline(width, horizon, colors) {
+function drawSkyline(colors) {
+  const { width, horizon } = view;
   SKYLINE.forEach((towers, row) => {
     ctx.fillStyle = row ? colors.skyline : withAlpha(colors.skyline, 0.55); // farther is fainter
     for (const tower of towers) {
@@ -137,9 +147,6 @@ function drawSkyline(width, horizon, colors) {
 }
 
 function drawAvenue(colors) {
-  for (const side of [-1, 1]) {
-    strip(1, Infinity, side, side * (WALK_EDGE + 0.15), colors.walk);
-  }
   // Joints between the paving slabs
   for (let distance = 1.5 - (road.distance % 0.5); distance < 10; distance += 0.5) {
     if (distance < 1) continue;
@@ -162,16 +169,16 @@ function drawAvenue(colors) {
   };
   const isCrossStreet = (slot) => slot % SLOTS_PER_BLOCK === SLOTS_PER_BLOCK - 1;
 
-  // Each building's neon shines on the wet road: thin layers that add light,
+  // Each building's neon shines on the wet road: bands that add light,
   // brightest at the edge.
   ctx.globalCompositeOperation = "lighter";
   eachSlot((slot, start, end) => {
     if (isCrossStreet(slot)) return;
     for (const side of [-1, 1]) {
       const { neon } = BUILDINGS[side < 0 ? 0 : 1][slot % SLOT_PATTERN];
-      ctx.globalAlpha = 0.03;
-      for (let layer = 1; layer <= 10; layer++) {
-        strip(Math.max(1, start), end, side, side * (1 - layer * 0.06), neon);
+      for (let band = 0; band < 10; band++) {
+        ctx.globalAlpha = 0.03 * (10 - band);
+        strip(Math.max(1, start), end, side * (1 - band * 0.06), side * (1 - (band + 1) * 0.06), neon);
       }
     }
   });
@@ -188,10 +195,13 @@ function drawAvenue(colors) {
     for (const near of [start + 0.1, end - 0.5]) {
       const far = near + 0.4;
       if (far <= 1) continue;
+      ctx.fillStyle = colors.line;
+      ctx.beginPath();
       for (let bar = 0; bar < 11; bar++) {
         const left = -0.93 + bar * 0.172;
-        strip(Math.max(1, near), far, left, left + 0.1, colors.line);
+        addStrip(Math.max(1, near), far, left, left + 0.1);
       }
+      ctx.fill();
     }
     ctx.globalAlpha = 1;
   });
@@ -200,69 +210,25 @@ function drawAvenue(colors) {
 function drawBuilding(building, side, start, end, colors) {
   const near = Math.max(1, start);
   if (end <= near) return;
-  const { height, floors, neon } = building;
   const inner = side * building.inner;
+  // Skip it once even its far end, and a sign sticking out, are off the screen.
+  const reach = building.inner * roadHalfWidth(end) - 0.34 * unitSize(near) - 20;
+  if (reach > view.center) return;
+
+  const { height, neon } = building;
   const outer = side * building.outer;
-  const fade = ctx.globalAlpha;
-
-  // The two faces in view, each as a function from a spot on it to the screen.
-  // across is 0 to 1 along the face.
   const length = end - start;
-  const faces = [
-    {
-      color: colors.front, columns: FRONT_COLUMNS, windows: building.frontWindows,
-      at: (across, up) => raisedPoint(inner + (outer - inner) * across, near, up),
-      hidden: start < 1, first: 0,
-    },
-    {
-      color: colors.wall, columns: SIDE_COLUMNS, windows: building.sideWindows,
-      at: (across, up) => raisedPoint(inner, Math.max(1, start + length * across), up),
-      hidden: false, first: (near - start) / length,
-    },
-  ];
+  const fade = ctx.globalAlpha;
   const hazeAmount = clamp((near - 3) / 22, 0, 0.85);
+  const face = { building, fade, hazeAmount, hasWindows: near < 20, colors };
 
-  for (const face of faces) {
-    if (face.hidden) continue;
-    const outline = () => {
-      ctx.beginPath();
-      addShape(face.at(0, 0), face.at(0, height), face.at(1, height), face.at(1, 0));
-      ctx.fill();
-    };
-    ctx.fillStyle = face.color;
-    outline();
-
-    // Shop windows along the street
-    ctx.fillStyle = neon;
-    ctx.globalAlpha = fade * 0.75;
-    ctx.beginPath();
-    addShape(face.at(0.06, 0.06), face.at(0.06, 0.32), face.at(0.94, 0.32), face.at(0.94, 0.06));
-    ctx.fill();
-    ctx.globalAlpha = fade;
-
-    if (near < 20) {
-      [colors.windowA, colors.windowB, colors.windowC].forEach((color, index) => {
-        ctx.fillStyle = color;
-        ctx.beginPath();
-        for (let floor = 0; floor < floors; floor++) {
-          const bottom = 0.5 + floor * FLOOR_HEIGHT;
-          for (let column = 0; column < face.columns; column++) {
-            if (face.windows[floor * face.columns + column] !== index) continue;
-            const left = (column + 0.25) / face.columns;
-            const right = (column + 0.8) / face.columns;
-            if (right <= face.first) continue; // already off the screen
-            addShape(face.at(left, bottom), face.at(left, bottom + 0.14),
-              face.at(right, bottom + 0.14), face.at(right, bottom));
-          }
-        }
-        ctx.fill();
-      });
-    }
-
-    // Distance haze over the whole face
-    ctx.fillStyle = withAlpha(colors.haze, hazeAmount);
-    outline();
+  // The front faces the viewer, so it is all at one distance.
+  if (start >= 1) {
+    drawFace(face, colors.front, FRONT_COLUMNS, building.frontWindows, 0,
+      (across) => inner + (outer - inner) * across, () => near);
   }
+  drawFace(face, colors.wall, SIDE_COLUMNS, building.sideWindows, (near - start) / length,
+    () => inner, (across) => Math.max(1, start + length * across));
 
   // Neon tube up the corner and along the roof
   ctx.strokeStyle = neon;
@@ -284,6 +250,71 @@ function drawBuilding(building, side, start, end, colors) {
     drawSign(building, side, inner, signDistance, fade * (1 - hazeAmount));
   }
   ctx.globalAlpha = fade;
+}
+
+// Draws one wall. sideAt and distanceAt give the position of a spot on it, from 0 to 1
+// along the wall. Anything before first is already off the screen.
+function drawFace(face, color, columns, windows, first, sideAt, distanceAt) {
+  const { building, fade, hazeAmount, hasWindows, colors } = face;
+  // An upright line on the wall: where it meets the ground, and its scale.
+  const upright = (across) => {
+    const distance = distanceAt(across);
+    return { x: roadX(sideAt(across), distance), y: roadY(distance), unit: unitSize(distance) };
+  };
+  const panel = (left, right, bottom, top) => {
+    ctx.moveTo(left.x, left.y - bottom * left.unit);
+    ctx.lineTo(left.x, left.y - top * left.unit);
+    ctx.lineTo(right.x, right.y - top * right.unit);
+    ctx.lineTo(right.x, right.y - bottom * right.unit);
+    ctx.closePath();
+  };
+  const fillPanel = (left, right, bottom, top) => {
+    ctx.beginPath();
+    panel(left, right, bottom, top);
+    ctx.fill();
+  };
+  const start = upright(0);
+  const end = upright(1);
+
+  ctx.fillStyle = color;
+  fillPanel(start, end, 0, building.height);
+
+  // Shop windows along the street
+  ctx.fillStyle = building.neon;
+  ctx.globalAlpha = fade * 0.75;
+  fillPanel(upright(0.06), upright(0.94), 0.06, 0.32);
+  ctx.globalAlpha = fade;
+
+  if (hasWindows) {
+    const lefts = [];
+    const rights = [];
+    for (let column = 0; column < columns; column++) {
+      lefts.push(upright((column + 0.25) / columns));
+      rights.push(upright((column + 0.8) / columns));
+    }
+    const windowColors = [colors.windowA, colors.windowB, colors.windowC];
+    for (let i = 0; i < windows.length; i++) {
+      ctx.fillStyle = windowColors[i];
+      ctx.beginPath();
+      for (const { floor, column } of windows[i]) {
+        if ((column + 0.8) / columns <= first) continue;
+        const left = lefts[column];
+        const right = rights[column];
+        const bottom = 0.5 + floor * FLOOR_HEIGHT;
+        if (left.y < bottom * left.unit && right.y < bottom * right.unit) continue; // above the screen
+        panel(left, right, bottom, bottom + 0.14);
+      }
+      ctx.fill();
+    }
+  }
+
+  // Distance haze over the whole wall
+  if (hazeAmount > 0) {
+    ctx.fillStyle = colors.haze;
+    ctx.globalAlpha = fade * hazeAmount;
+    fillPanel(start, end, 0, building.height);
+    ctx.globalAlpha = fade;
+  }
 }
 
 // Strokes the current path as a bright line inside a soft, wide one.
@@ -311,11 +342,16 @@ function drawSign({ sign, signNeon }, side, inner, distance, alpha) {
   ctx.fill();
   strokeGlow(Math.max(1, 4 / distance), alpha);
 
+  // Scaling one font size is much faster than setting a new size for every sign.
+  ctx.save();
+  ctx.translate(left + size / 2, top);
+  ctx.scale(size / 100, size / 100);
   ctx.fillStyle = signNeon;
-  ctx.font = `bold ${size * 0.76}px "Yu Gothic", Meiryo, "Hiragino Sans", "Noto Sans CJK JP", sans-serif`;
+  ctx.font = SIGN_FONT;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  [...sign].forEach((character, i) => ctx.fillText(character, left + size / 2, top + size * (i + 0.54)));
+  for (let i = 0; i < sign.length; i++) ctx.fillText(sign[i], 0, 100 * (i + 0.54));
+  ctx.restore();
 }
 
 function drawStreetLight(side, distance) {

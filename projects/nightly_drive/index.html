@@ -4,17 +4,71 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nightly Drive</title>
+  <link rel="icon" href="data:,"> <!-- no icon; saves a failed request -->
   <link rel="stylesheet" href="style.css">
+  <!-- defer: these download while the page loads, and run in this order after it -->
+  <script defer src="shared.js"></script>
+  <script defer src="grid.js"></script>
+  <script defer src="city.js"></script>
+  <script defer src="beach.js"></script>
+  <script defer src="traffic.js"></script>
+  <script defer src="dash.js"></script>
+  <script defer src="game.js"></script>
 </head>
 <body>
   <canvas id="road"></canvas>
-  <div id="car" hidden>
-    <img id="car-normal" alt="">
-    <img id="car-braking" class="car-light" alt="">
-    <img id="car-left" class="car-light" alt="">
-    <img id="car-right" class="car-light" alt="">
+  <!-- traffic.js adds the other cars -->
+  <div id="cars">
+    <div id="car" hidden>
+      <img id="car-normal" alt="">
+      <img id="car-braking" class="car-light" alt="">
+      <img id="car-left" class="car-light" alt="">
+      <img id="car-right" class="car-light" alt="">
+    </div>
   </div>
-  <p id="help" hidden>WASD or arrow keys to move &middot; Space to start the road &middot; Shift to stop &middot; R to reset</p>
+  <p id="help" hidden>
+    <span class="for-keys">WASD, arrow keys or drag to move &middot; Space to start the road &middot; Shift to stop &middot; R to restart</span>
+    <span class="for-touch">Drag to change lanes, speed up and slow down &middot; Double-tap to stop</span>
+  </p>
+  <section id="dash" aria-label="Dashboard" hidden>
+    <!-- dash.js adds the marks and turns the needles -->
+    <div id="dials">
+      <svg id="tachometer" class="dial" viewBox="-50 -50 100 100" role="img" aria-label="Tachometer">
+        <circle class="dial-face" r="48"/>
+        <g class="marks"></g>
+        <text class="unit" y="18">rpm</text>
+        <text class="unit" y="26">x1000</text>
+        <path class="needle" d="M-1.6 9L-0.5 -39H0.5L1.6 9z"/>
+        <circle class="dial-cap" r="5"/>
+      </svg>
+      <svg id="speedometer" class="dial" viewBox="-50 -50 100 100" role="img" aria-label="Speedometer">
+        <circle class="dial-face" r="48"/>
+        <g class="marks"></g>
+        <text class="unit" y="18">mph</text>
+        <path class="needle" d="M-1.6 9L-0.5 -39H0.5L1.6 9z"/>
+        <circle class="dial-cap" r="5"/>
+      </svg>
+    </div>
+    <div id="odometer" role="img" aria-label="Odometer, in miles"><i>0</i><i>0</i><i>0</i><i>0</i><i>0</i><i>0</i></div>
+    <div id="best">
+      <span>Best</span><output id="best-miles">0.0</output><span>mi</span>
+      <button id="best-reset" type="button" aria-label="Hold to clear the best distance" title="Hold to clear"></button>
+    </div>
+  </section>
+  <section id="levers" aria-label="Levers" hidden>
+    <!-- The emergency brake turns on chill mode -->
+    <button id="brake" type="button" aria-pressed="false" aria-label="Emergency brake: chill mode" title="Emergency brake: chill mode">
+      <span id="brake-light">!</span>
+      <span id="brake-slot"><span id="brake-handle"></span></span>
+      Brake
+    </button>
+    <!-- The gear is how many lives are left; R is none. dash.js adds the labels -->
+    <div id="shifter" role="img">
+      <div id="gears"></div>
+      <div id="shift-slot"><span id="shift-knob"></span></div>
+    </div>
+  </section>
+  <p id="chill-sign" role="status" hidden>Chill Mode Engaged</p>
   <section id="radio" aria-label="Car radio" hidden>
     <span class="knob"></span>
     <div id="radio-center">
@@ -55,14 +109,21 @@
       <button class="climate-button" type="button" data-scenery="beach" aria-pressed="false" aria-label="Rec: beach scenery" title="Beach scenery">Rec</button>
     </div>
   </section>
-  <div id="menu">
+  <div id="game-over" class="overlay" role="dialog" aria-labelledby="game-over-title" aria-describedby="game-over-distance game-over-best" hidden>
+    <div id="game-over-box">
+      <h1 id="game-over-title">Game over</h1>
+      <p id="game-over-distance"></p>
+      <p id="game-over-best"></p>
+      <button id="drive-again" type="button">Drive again</button>
+    </div>
+  </div>
+  <div id="menu" class="overlay">
     <h1>Choose your car</h1>
     <div id="car-list"></div>
-    <p>Click a car, or use the left and right keys and press Enter</p>
+    <p>
+      <span class="for-keys">Click a car, or use the left and right keys and press Enter</span>
+      <span class="for-touch">Tap a car</span>
+    </p>
   </div>
-  <script src="shared.js"></script>
-  <script src="city.js"></script>
-  <script src="beach.js"></script>
-  <script src="game.js"></script>
 </body>
 </html>
