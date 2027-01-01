@@ -179,6 +179,9 @@ button {
 #car-list img {
   display: block;
   width: min(200px, 30vw);
+  aspect-ratio: 148 / 130; /* room for the tallest car; shorter ones sit at the bottom */
+  object-fit: contain;
+  object-position: bottom;
   margin-bottom: 16px;
 }
 

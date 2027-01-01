@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 -84 148 194">
+  <!-- A classic school bus, seen from behind. The tallest in traffic: see TRAFFIC_TALLEST. -->
+  <g fill="#0b0c12">
+    <rect x="14" y="74" width="32" height="36" rx="5"/>
+    <rect x="114" y="74" width="32" height="36" rx="5"/>
+    <rect x="44" y="84" width="72" height="10"/>
+  </g>
+  <!-- Body, with a rounded roof -->
+  <path d="M10 88V-48Q10 -82 46 -82H114Q150 -82 150 -48V88Z" fill="#f5b21a"/>
+  <path d="M40 -77Q80 -80 120 -77" fill="none" stroke="#ffd766" stroke-width="3" stroke-linecap="round"/>
+  <!-- Warning lights and sign -->
+  <rect x="18" y="-63" width="124" height="18" rx="6" fill="#1b1e2b"/>
+  <rect x="48" y="-61" width="64" height="14" rx="2" fill="#f5b21a"/>
+  <text x="80" y="-50.5" textLength="58" lengthAdjust="spacingAndGlyphs" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="10" fill="#1b1e2b">SCHOOL BUS</text>
+  <g fill="#b3262e">
+    <circle cx="27" cy="-54" r="5.5"/>
+    <circle cx="133" cy="-54" r="5.5"/>
+  </g>
+  <g fill="#ffa31a">
+    <circle cx="40" cy="-54" r="5.5"/>
+    <circle cx="120" cy="-54" r="5.5"/>
+  </g>
+  <!-- Side windows -->
+  <g fill="#8fb8d6" stroke="#1b1e2b" stroke-width="2.5">
+    <rect x="17" y="-38" width="30" height="40" rx="4"/>
+    <rect x="113" y="-38" width="30" height="40" rx="4"/>
+  </g>
+  <path d="M27 -36.5H37L25 0.5H18.5V-10Z" fill="#bfe3ff" opacity="0.5"/>
+  <!-- Emergency door, with its own windows and handle -->
+  <rect x="53" y="-40" width="54" height="112" rx="4" fill="#f5b21a" stroke="#b87a08" stroke-width="2.5"/>
+  <g fill="#8fb8d6" stroke="#1b1e2b" stroke-width="2.5">
+    <rect x="59" y="-34" width="42" height="36" rx="3"/>
+    <rect x="59" y="12" width="42" height="22" rx="3"/>
+  </g>
+  <path d="M73 -32.5H84L72 0.5H61Z" fill="#bfe3ff" opacity="0.5"/>
+  <path d="M90 41H100" stroke="#1b1e2b" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Black rub rails -->
+  <path d="M10 9H52M108 9H150M10 38H52M108 38H150" stroke="#1b1e2b" stroke-width="4"/>
+  <!-- Tail lights and turn signals -->
+  <g stroke="#1b1e2b" stroke-width="2">
+    <g fill="#b3262e">
+      <circle cx="24" cy="23.5" r="7.5"/>
+      <circle cx="136" cy="23.5" r="7.5"/>
+    </g>
+    <g fill="#c9781a">
+      <circle cx="42" cy="23.5" r="5.5"/>
+      <circle cx="118" cy="23.5" r="5.5"/>
+    </g>
+  </g>
+  <rect x="60" y="49" width="40" height="17" rx="2" fill="#f4f1e6"/>
+  <path d="M67 57.5H93" stroke="#5b6078" stroke-width="4" stroke-dasharray="5 2"/>
+  <!-- Bumper and exhaust -->
+  <rect x="6" y="74" width="148" height="17" rx="4" fill="#1b1e2b"/>
+  <path d="M14 78H146" stroke="#4a4f66" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="54" cy="95" r="4.5" fill="#0b0c12" stroke="#9aa0b5" stroke-width="2"/>
+</svg>

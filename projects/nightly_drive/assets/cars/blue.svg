@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 0 148 110">
+  <!-- game.js stacks lights on the car by loading this file again with a part's name,
+       such as "blue.svg#braking". That shows only that part, without the car. -->
+  <style>
+    #braking, #left, #right { display: none; }
+    #braking:target, #left:target, #right:target { display: inline; }
+    :target ~ #body { display: none; }
+  </style>
+  <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+    <feGaussianBlur stdDeviation="4"/>
+  </filter>
+  <!-- Lit brake lights: glow, lamps, bright centers -->
+  <g id="braking">
+    <g fill="#ff1010" filter="url(#glow)">
+      <path d="M12 54L20 58L45 60L48 66L18 64Z"/>
+      <path d="M148 54L140 58L115 60L112 66L142 64Z"/>
+      <rect x="68" y="44" width="24" height="5" rx="2.5"/>
+    </g>
+    <g fill="#ff1a1a">
+      <path d="M13 52L19 53L21 58L44 60L46.5 64.5L19 61.5Q13 60 13 52Z"/>
+      <path d="M147 52L141 53L139 58L116 60L113.5 64.5L141 61.5Q147 60 147 52Z"/>
+      <rect x="69" y="44.5" width="22" height="3.5" rx="1.7"/>
+    </g>
+    <g stroke="#ffc9c0" stroke-width="1.8" stroke-linecap="round">
+      <path d="M20 59.8L42.5 62.2M140 59.8L117.5 62.2M72 46.2H88"/>
+    </g>
+  </g>
+  <!-- Lit turn signals -->
+  <g id="left">
+    <path d="M22.5 52L40 53L42.5 58L24 56.5Z" fill="#ff8c00" filter="url(#glow)"/>
+    <path d="M22.5 52L40 53L42.5 58L24 56.5Z" fill="#ffa31a"/>
+    <path d="M26 54.3L38.5 55.3" stroke="#ffe9b8" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+  <g id="right">
+    <path d="M137.5 52L120 53L117.5 58L136 56.5Z" fill="#ff8c00" filter="url(#glow)"/>
+    <path d="M137.5 52L120 53L117.5 58L136 56.5Z" fill="#ffa31a"/>
+    <path d="M134 54.3L121.5 55.3" stroke="#ffe9b8" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+  <g id="body">
+    <!-- Car seen from behind; tires touch the bottom edge, body fills the full width -->
+    <g fill="#0b0c12">
+      <rect x="10" y="74" width="29" height="36" rx="6"/>
+      <rect x="121" y="74" width="29" height="36" rx="6"/>
+    </g>
+    <!-- Mirrors -->
+    <rect x="17" y="30" width="24" height="9" rx="4" fill="#173a9e"/>
+    <rect x="119" y="30" width="24" height="9" rx="4" fill="#173a9e"/>
+    <!-- Cabin, with a fin on the roof, and the rear window -->
+    <path d="M76 8L82 1Q84 0 84 2V8Z" fill="#173a9e"/>
+    <path d="M28 46C38 34 44 11 55 8Q80 3 105 8C116 11 122 34 132 46Z" fill="#173a9e"/>
+    <path d="M43 38C49 28 54 16 60 14Q80 10.5 100 14C106 16 111 28 117 38Q80 34 43 38Z" fill="#8fb8d6"/>
+    <path d="M65 13L77 12L63 36.3L48 37.4Z" fill="#bfe3ff" opacity="0.5"/>
+    <!-- Body: wide at the hips -->
+    <path d="M8 62Q8 49 21 44Q34 39 50 39H110Q126 39 139 44Q152 49 152 62V88Q152 96 144 96H16Q8 96 8 88Z" fill="#2459e0"/>
+    <!-- Trunk, with a lip along its top edge -->
+    <path d="M50 51L54 65Q55 68 58 68H102Q105 68 106 65L110 51" fill="none" stroke="#173a9e" stroke-width="2"/>
+    <path d="M30 49Q80 36 130 49L122 52H38Z" fill="#173a9e"/>
+    <path d="M32 47.5Q80 35.5 128 47.5" fill="none" stroke="#6f9bff" stroke-width="2" stroke-linecap="round"/>
+    <rect x="69" y="44.5" width="22" height="3.5" rx="1.7" fill="#7a1016"/>
+    <!-- Tail lights: wedges joined by a black line -->
+    <g fill="#141722">
+      <rect x="38" y="50.5" width="84" height="2.5"/>
+      <path d="M12 48L42 50.5L49.5 65Q50 67 47 67L19 64Q10 62 10.5 50Q10.5 48 12 48Z"/>
+      <path d="M148 48L118 50.5L110.5 65Q110 67 113 67L141 64Q150 62 149.5 50Q149.5 48 148 48Z"/>
+    </g>
+    <g fill="#b3262e">
+      <path d="M13 52L19 53L21 58L44 60L46.5 64.5L19 61.5Q13 60 13 52Z"/>
+      <path d="M147 52L141 53L139 58L116 60L113.5 64.5L141 61.5Q147 60 147 52Z"/>
+    </g>
+    <!-- Turn signals, unlit -->
+    <g fill="#8a5212">
+      <path d="M22.5 52L40 53L42.5 58L24 56.5Z"/>
+      <path d="M137.5 52L120 53L117.5 58L136 56.5Z"/>
+    </g>
+    <!-- Badge: a plain oval -->
+    <ellipse cx="80" cy="59.5" rx="6.5" ry="4" fill="#3d435c" stroke="#c9cede" stroke-width="1.5"/>
+    <!-- Diffuser, rising over each exhaust, with a small lamp in the middle -->
+    <path d="M18 98L25 84Q27 80 32 80H51Q55 80 57 83L60 88H100L103 83Q105 80 109 80H128Q133 80 135 84L142 98Q142 101 138 101H22Q18 101 18 98Z" fill="#2b2f40"/>
+    <rect x="62" y="92" width="36" height="5" rx="2" fill="#9aa0b5"/>
+    <rect x="73" y="92" width="14" height="5" fill="#b3262e"/>
+    <g fill="#0b0c12" stroke="#c9cede" stroke-width="2.5">
+      <circle cx="44" cy="92" r="6.5"/>
+      <circle cx="116" cy="92" r="6.5"/>
+    </g>
+    <!-- License plate -->
+    <rect x="60" y="71" width="40" height="17" rx="2" fill="#f4f1e6"/>
+    <path d="M67 79.5H93" stroke="#5b6078" stroke-width="4" stroke-dasharray="5 2"/>
+  </g>
+</svg>

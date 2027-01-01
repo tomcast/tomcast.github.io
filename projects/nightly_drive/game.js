@@ -26,7 +26,7 @@ const DOUBLE_TAP_TIME = 350; // milliseconds between two taps
 // ---- Cars: add new files in assets/cars to this list to show them in the menu ----
 const CAR_FOLDER = "assets/cars/";
 const CARS = [
-  { name: "Red", file: "red.svg" },
+  { name: "Blue", file: "blue.svg" },
   { name: "Green", file: "green.svg" },
 ];
 
@@ -261,7 +261,7 @@ driveAgain.addEventListener("click", () => reset());
 
 // ---- Emergency brake: turns on chill mode ----
 // In chill mode there is no traffic, and the best distance stops counting. Turning it
-// off starts the distance over.
+// off starts the distance over, with all the lives back.
 const levers = document.getElementById("levers");
 const brake = document.getElementById("brake");
 const chillSign = document.getElementById("chill-sign");
@@ -272,8 +272,13 @@ function setChill(on) {
   isChill = on;
   brake.setAttribute("aria-pressed", on);
   chillSign.hidden = !on;
-  if (on) clearTraffic();
-  else startTrip();
+  if (on) {
+    clearTraffic();
+  } else {
+    startTrip();
+    lives = LIVES;
+    showGear(lives);
+  }
 }
 brake.addEventListener("click", () => {
   if (!isGameOver) setChill(!isChill);

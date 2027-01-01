@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 -10 148 120">
+  <!-- A 1990s Japanese hot hatch: upright, with a roof wing and one big pipe -->
+  <g fill="#0b0c12">
+    <rect x="12" y="76" width="28" height="34" rx="6"/>
+    <rect x="120" y="76" width="28" height="34" rx="6"/>
+  </g>
+  <rect x="9" y="22" width="18" height="11" rx="4" fill="#a81f2d"/>
+  <rect x="133" y="22" width="18" height="11" rx="4" fill="#a81f2d"/>
+  <!-- Cabin and rear window -->
+  <path d="M20 46L36 4Q38 -3 47 -3H113Q122 -3 124 4L140 46Z" fill="#a81f2d"/>
+  <path d="M33 37L45 8Q46 5 50 5H110Q114 5 115 8L127 37Z" fill="#8fb8d6"/>
+  <path d="M61 5H78L61 37H40Z" fill="#bfe3ff" opacity="0.5"/>
+  <!-- Roof wing -->
+  <path d="M34 -2Q36 -8 44 -8H116Q124 -8 126 -2L128 5H32Z" fill="#e0303f"/>
+  <path d="M44 -5H116" stroke="#ff8087" stroke-width="2" stroke-linecap="round"/>
+  <rect x="68" y="0" width="24" height="3.5" rx="1.7" fill="#7a1016"/>
+  <path d="M80 35L104 31" stroke="#1b1e2b" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Body -->
+  <rect x="8" y="37" width="144" height="57" rx="12" fill="#e0303f"/>
+  <path d="M34 41H126" stroke="#ff8087" stroke-width="2" stroke-linecap="round"/>
+  <!-- Tailgate -->
+  <path d="M42 42V70Q42 74 46 74H114Q118 74 118 70V42" fill="none" stroke="#a81f2d" stroke-width="2"/>
+  <!-- Tall tail lights: red, then amber and white -->
+  <g fill="#7a1016">
+    <path d="M15 42H38V67H19Q13 67 13 61V46Q13 42 15 42Z"/>
+    <path d="M145 42H122V67H141Q147 67 147 61V46Q147 42 145 42Z"/>
+  </g>
+  <g fill="#c8323c">
+    <rect x="16" y="45" width="19" height="10" rx="2"/>
+    <rect x="125" y="45" width="19" height="10" rx="2"/>
+  </g>
+  <g fill="#c9781a">
+    <rect x="16" y="57" width="10" height="7" rx="2"/>
+    <rect x="134" y="57" width="10" height="7" rx="2"/>
+  </g>
+  <g fill="#f4f1e6">
+    <rect x="27.5" y="57" width="7.5" height="7" rx="2"/>
+    <rect x="125" y="57" width="7.5" height="7" rx="2"/>
+  </g>
+  <rect x="60" y="51" width="40" height="17" rx="2" fill="#f4f1e6"/>
+  <path d="M67 59.5H93" stroke="#5b6078" stroke-width="4" stroke-dasharray="5 2"/>
+  <!-- Bumper, dark lower edge and exhaust -->
+  <path d="M10 79H150" stroke="#a81f2d" stroke-width="2"/>
+  <path d="M26 88H134L128 97H32Z" fill="#2b2f40"/>
+  <circle cx="112" cy="94" r="6.5" fill="#0b0c12" stroke="#c9cede" stroke-width="2.5"/>
+</svg>

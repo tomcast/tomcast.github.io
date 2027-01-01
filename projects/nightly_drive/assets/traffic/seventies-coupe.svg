@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 0 148 110">
+  <!-- A 1970s Japanese fastback: small cabin, round hips and chrome bumpers -->
+  <g fill="#0b0c12">
+    <rect x="12" y="76" width="28" height="34" rx="6"/>
+    <rect x="120" y="76" width="28" height="34" rx="6"/>
+  </g>
+  <g fill="#c9cede">
+    <rect x="17" y="32" width="14" height="8" rx="4"/>
+    <rect x="129" y="32" width="14" height="8" rx="4"/>
+  </g>
+  <!-- Cabin and sloping rear window in a chrome frame -->
+  <path d="M30 48C38 34 46 14 56 9Q80 4 104 9C114 14 122 34 130 48Z" fill="#b8481a"/>
+  <path d="M46 42C50 32 56 19 61 16Q80 12.5 99 16C104 19 110 32 114 42Z" fill="#8fb8d6" stroke="#c9cede" stroke-width="1.5"/>
+  <path d="M67 15L78 14.5L64 41.5H50Z" fill="#bfe3ff" opacity="0.5"/>
+  <!-- Body -->
+  <path d="M9 64Q9 52 22 46Q34 41 50 41H110Q126 41 138 46Q151 52 151 64V82Q151 92 141 92H19Q9 92 9 82Z" fill="#ef6c26"/>
+  <path d="M30 47.5Q80 40.5 130 47.5" fill="none" stroke="#ffa46b" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Grey panel with wide tail lights: red, amber, white -->
+  <rect x="15" y="54" width="130" height="19" rx="3" fill="#4a4f66"/>
+  <g fill="#b3262e" stroke="#c9cede" stroke-width="1.5">
+    <rect x="18" y="57" width="36" height="13" rx="2"/>
+    <rect x="106" y="57" width="36" height="13" rx="2"/>
+  </g>
+  <g fill="#c9781a">
+    <rect x="19" y="63.5" width="16" height="5.5"/>
+    <rect x="125" y="63.5" width="16" height="5.5"/>
+  </g>
+  <g fill="#f4f1e6">
+    <rect x="45" y="58" width="8" height="11"/>
+    <rect x="107" y="58" width="8" height="11"/>
+  </g>
+  <rect x="60" y="55" width="40" height="17" rx="2" fill="#f4f1e6"/>
+  <path d="M67 63.5H93" stroke="#5b6078" stroke-width="4" stroke-dasharray="5 2"/>
+  <!-- Slim chrome bumper with two uprights, and twin pipes -->
+  <rect x="8" y="78" width="144" height="7" rx="3.5" fill="#c9cede"/>
+  <path d="M14 80H146" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+  <g fill="#9aa0b5">
+    <rect x="46" y="75" width="7" height="13" rx="3"/>
+    <rect x="107" y="75" width="7" height="13" rx="3"/>
+  </g>
+  <g fill="#0b0c12" stroke="#9aa0b5" stroke-width="2">
+    <circle cx="48" cy="95" r="4"/>
+    <circle cx="58" cy="95" r="4"/>
+  </g>
+</svg>

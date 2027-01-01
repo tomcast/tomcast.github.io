@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 0 148 110">
+  <!-- A late 1990s Japanese coupe: boxy, with four round lights and a tall wing -->
+  <g fill="#0b0c12">
+    <rect x="12" y="76" width="28" height="34" rx="6"/>
+    <rect x="120" y="76" width="28" height="34" rx="6"/>
+  </g>
+  <rect x="9" y="33" width="18" height="10" rx="4" fill="#767d96"/>
+  <rect x="133" y="33" width="18" height="10" rx="4" fill="#767d96"/>
+  <!-- Cabin and rear window -->
+  <path d="M24 50L42 14Q45 8 53 8H107Q115 8 118 14L136 50Z" fill="#767d96"/>
+  <path d="M39 44L52 19Q54 16 58 16H102Q106 16 108 19L121 44Z" fill="#8fb8d6"/>
+  <path d="M65 16H80L63 44H46Z" fill="#bfe3ff" opacity="0.5"/>
+  <!-- Body -->
+  <path d="M8 58Q8 46 20 46H140Q152 46 152 58V84Q152 94 142 94H18Q8 94 8 84Z" fill="#b4bace"/>
+  <path d="M24 49.5H136" stroke="#e6e9f3" stroke-width="2" stroke-linecap="round"/>
+  <!-- Wing on two posts -->
+  <g fill="#767d96">
+    <path d="M33 34H41L43 48H33Z"/>
+    <path d="M127 34H119L117 48H127Z"/>
+  </g>
+  <rect x="14" y="27" width="132" height="8" rx="3" fill="#b4bace"/>
+  <path d="M19 29.5H141" stroke="#e6e9f3" stroke-width="2" stroke-linecap="round"/>
+  <g fill="#767d96">
+    <rect x="12" y="25" width="5" height="14" rx="2"/>
+    <rect x="143" y="25" width="5" height="14" rx="2"/>
+  </g>
+  <!-- Round lights: the outer pair larger, with amber centers in the inner pair -->
+  <g fill="#b3262e" stroke="#1b1e2b" stroke-width="3">
+    <circle cx="24" cy="63" r="9"/>
+    <circle cx="136" cy="63" r="9"/>
+    <circle cx="45" cy="63" r="7"/>
+    <circle cx="115" cy="63" r="7"/>
+  </g>
+  <g fill="#e8636a">
+    <circle cx="24" cy="63" r="3"/>
+    <circle cx="136" cy="63" r="3"/>
+  </g>
+  <g fill="#c9781a">
+    <circle cx="45" cy="63" r="3"/>
+    <circle cx="115" cy="63" r="3"/>
+  </g>
+  <rect x="60" y="56" width="40" height="17" rx="2" fill="#f4f1e6"/>
+  <path d="M67 64.5H93" stroke="#5b6078" stroke-width="4" stroke-dasharray="5 2"/>
+  <!-- Bumper, lower fins and one big pipe -->
+  <path d="M10 78H150" stroke="#767d96" stroke-width="2"/>
+  <path d="M22 86H138L132 98H28Z" fill="#2b2f40"/>
+  <path d="M62 88V97M74 88V97M86 88V97M98 88V97" stroke="#5b6078" stroke-width="2"/>
+  <circle cx="116" cy="93" r="7" fill="#0b0c12" stroke="#c9cede" stroke-width="2.5"/>
+</svg>

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 0 148 110">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 -20 148 130">
   <!-- game.js stacks lights on the car by loading this file again with a part's name,
-       such as "red.svg#braking". That shows only that part, without the car. -->
+       such as "green.svg#braking". That shows only that part, without the car. -->
   <style>
     #braking, #left, #right { display: none; }
     #braking:target, #left:target, #right:target { display: inline; }
@@ -9,74 +9,82 @@
   <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
     <feGaussianBlur stdDeviation="4"/>
   </filter>
-  <!-- Lit brake lights: glow, lamps, bright centers -->
+  <!-- Lit brake lights: glow, lamps, bright centers. The light bar stops at the badge. -->
   <g id="braking">
     <g fill="#ff1010" filter="url(#glow)">
-      <circle cx="24" cy="65" r="10"/>
-      <circle cx="42" cy="65" r="10"/>
-      <circle cx="118" cy="65" r="10"/>
-      <circle cx="136" cy="65" r="10"/>
+      <rect x="9" y="26" width="32" height="11" rx="4"/>
+      <rect x="119" y="26" width="32" height="11" rx="4"/>
+      <rect x="62" y="-12" width="36" height="6" rx="3"/>
     </g>
-    <g fill="#ffc9c0" stroke="#ff1a1a" stroke-width="5">
-      <circle cx="24" cy="65" r="6"/>
-      <circle cx="42" cy="65" r="6"/>
-      <circle cx="118" cy="65" r="6"/>
-      <circle cx="136" cy="65" r="6"/>
+    <g fill="#ff1a1a">
+      <path d="M12 28H70V33H40L36 36H10V30Q10 28 12 28Z"/>
+      <path d="M148 28H90V33H120L124 36H150V30Q150 28 148 28Z"/>
+      <rect x="66" y="-10.5" width="28" height="4" rx="2"/>
+    </g>
+    <g fill="#ffc9c0">
+      <rect x="14" y="30" width="22" height="3" rx="1.5"/>
+      <rect x="124" y="30" width="22" height="3" rx="1.5"/>
+      <rect x="70" y="-9.3" width="20" height="1.6" rx="0.8"/>
     </g>
   </g>
   <!-- Lit turn signals -->
   <g id="left">
-    <rect x="12" y="82" width="26" height="8" rx="3" fill="#ff8c00" filter="url(#glow)"/>
-    <rect x="12" y="82" width="26" height="8" rx="3" fill="#ffa31a"/>
-    <rect x="16" y="84.5" width="18" height="3" rx="1.5" fill="#ffe9b8"/>
+    <rect x="11" y="37" width="23" height="6" rx="2.5" fill="#ff8c00" filter="url(#glow)"/>
+    <rect x="11" y="37" width="23" height="6" rx="2.5" fill="#ffa31a"/>
+    <rect x="14" y="38.8" width="17" height="2.4" rx="1.2" fill="#ffe9b8"/>
   </g>
   <g id="right">
-    <rect x="122" y="82" width="26" height="8" rx="3" fill="#ff8c00" filter="url(#glow)"/>
-    <rect x="122" y="82" width="26" height="8" rx="3" fill="#ffa31a"/>
-    <rect x="126" y="84.5" width="18" height="3" rx="1.5" fill="#ffe9b8"/>
+    <rect x="126" y="37" width="23" height="6" rx="2.5" fill="#ff8c00" filter="url(#glow)"/>
+    <rect x="126" y="37" width="23" height="6" rx="2.5" fill="#ffa31a"/>
+    <rect x="129" y="38.8" width="17" height="2.4" rx="1.2" fill="#ffe9b8"/>
   </g>
   <g id="body">
     <!-- Car seen from behind; tires touch the bottom edge, body fills the full width -->
     <g fill="#0b0c12">
-      <rect x="12" y="74" width="32" height="36" rx="6"/>
-      <rect x="116" y="74" width="32" height="36" rx="6"/>
+      <rect x="10" y="76" width="27" height="34" rx="6"/>
+      <rect x="123" y="76" width="27" height="34" rx="6"/>
+      <rect x="34" y="88" width="92" height="10"/>
     </g>
     <!-- Mirrors -->
-    <rect x="9" y="37" width="18" height="9" rx="4" fill="#1f7a45"/>
-    <rect x="133" y="37" width="18" height="9" rx="4" fill="#1f7a45"/>
-    <!-- Cabin and rear window -->
-    <path d="M22 52 L46 13 Q50 6 58 6 H102 Q110 6 114 13 L138 52 Z" fill="#1f7a45"/>
-    <path d="M40 46 L55 18 Q57 14 61 14 H99 Q103 14 105 18 L120 46 Z" fill="#8fb8d6"/>
-    <path d="M66 14 H80 L62 46 H46 Z" fill="#bfe3ff" opacity="0.5"/>
+    <rect x="9" y="5" width="18" height="12" rx="4" fill="#3d435c"/>
+    <rect x="133" y="5" width="18" height="12" rx="4" fill="#3d435c"/>
+    <!-- Roof rails -->
+    <rect x="35" y="-20" width="9" height="10" rx="2.5" fill="#3d435c"/>
+    <rect x="116" y="-20" width="9" height="10" rx="2.5" fill="#3d435c"/>
+    <!-- Cabin: green roof, dark pillars and spoiler, rear window -->
+    <path d="M33 -8Q36 -17 46 -17H114Q124 -17 127 -8Z" fill="#1f7a45"/>
+    <path d="M20 30L32 -7Q34 -13 41 -13H119Q126 -13 128 -7L140 30Z" fill="#3d435c"/>
+    <path d="M30 23L39 -2Q40 -5 44 -5H116Q120 -5 121 -2L130 23Z" fill="#8fb8d6"/>
+    <path d="M56 -5H73L57 23H36Z" fill="#bfe3ff" opacity="0.5"/>
+    <rect x="66" y="-10.5" width="28" height="4" rx="2" fill="#7a1016"/>
+    <!-- Wiper -->
+    <path d="M84 21L112 18" stroke="#2b2f40" stroke-width="2.5" stroke-linecap="round"/>
     <!-- Body -->
-    <path d="M8 62 Q8 46 26 46 H134 Q152 46 152 62 V90 H8 Z" fill="#2fa560"/>
-    <!-- Spoiler -->
-    <g fill="#176037">
-      <rect x="34" y="38" width="7" height="12"/>
-      <rect x="119" y="38" width="7" height="12"/>
-      <rect x="16" y="32" width="128" height="8" rx="4"/>
-    </g>
-    <path d="M22 34.5 H138" stroke="#5fd08d" stroke-width="2" stroke-linecap="round"/>
-    <!-- Tail lights -->
-    <g fill="#b3262e" stroke="#7a1016" stroke-width="3">
-      <circle cx="24" cy="65" r="7"/>
-      <circle cx="42" cy="65" r="7"/>
-      <circle cx="118" cy="65" r="7"/>
-      <circle cx="136" cy="65" r="7"/>
-    </g>
-    <!-- License plate -->
-    <rect x="60" y="57" width="40" height="17" rx="2" fill="#f4f1e6"/>
-    <path d="M67 65.5 H93" stroke="#5b6078" stroke-width="4" stroke-dasharray="5 2"/>
-    <!-- Bumper and exhausts -->
-    <rect x="6" y="79" width="148" height="15" rx="6" fill="#2b2f40"/>
-    <g fill="#0b0c12" stroke="#9aa0b5" stroke-width="2">
-      <circle cx="70" cy="93" r="5"/>
-      <circle cx="90" cy="93" r="5"/>
+    <path d="M8 36Q8 23 21 23H139Q152 23 152 36V86H8Z" fill="#2fa560"/>
+    <path d="M24 25.2H136" stroke="#5fd08d" stroke-width="2" stroke-linecap="round"/>
+    <!-- Tail lights: a lamp at each corner, joined by a bar -->
+    <path d="M12 28H148Q150 28 150 30V43Q150 45 148 45H128L120 34H40L32 45H12Q10 45 10 43V30Q10 28 12 28Z" fill="#7a1016"/>
+    <g fill="#b3262e">
+      <path d="M13 30H70V32H39L35 35H13Z"/>
+      <path d="M147 30H90V32H121L125 35H147Z"/>
     </g>
     <!-- Turn signals, unlit -->
     <g fill="#8a5212">
-      <rect x="12" y="82" width="26" height="8" rx="3"/>
-      <rect x="122" y="82" width="26" height="8" rx="3"/>
+      <rect x="11" y="37" width="23" height="6" rx="2.5"/>
+      <rect x="126" y="37" width="23" height="6" rx="2.5"/>
     </g>
+    <!-- Badge: a plain oval -->
+    <ellipse cx="80" cy="31" rx="8.5" ry="5" fill="#3d435c" stroke="#c9cede" stroke-width="1.5"/>
+    <!-- Tailgate edges, and the license plate in its recess -->
+    <path d="M25 47V72M135 47V72" stroke="#1f7a45" stroke-width="2"/>
+    <path d="M51 49H109L104 69H56Z" fill="#1f7a45"/>
+    <rect x="60" y="50" width="40" height="17" rx="2" fill="#f4f1e6"/>
+    <path d="M67 58.5H93" stroke="#5b6078" stroke-width="4" stroke-dasharray="5 2"/>
+    <!-- Bumper: tall corners with reflectors, and a skid plate -->
+    <path d="M6 66Q6 61 11 61H21Q25 61 26 65L28 72H132L134 65Q135 61 139 61H149Q154 61 154 66V90Q154 97 147 97H13Q6 97 6 90Z" fill="#2b2f40"/>
+    <rect x="12" y="66" width="6" height="16" rx="2.5" fill="#e5484d"/>
+    <rect x="142" y="66" width="6" height="16" rx="2.5" fill="#e5484d"/>
+    <path d="M32 87H128L122 95H38Z" fill="#4a4f66"/>
+    <path d="M68 91H92" stroke="#2b2f40" stroke-width="4" stroke-linecap="round"/>
   </g>
 </svg>

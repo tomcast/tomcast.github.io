@@ -6,7 +6,12 @@
 
 // Add new files in assets/traffic to this list. Repeat one to see it more often.
 const TRAFFIC_FOLDER = "assets/traffic/";
-const TRAFFIC_FILES = ["blue.svg", "purple.svg", "white.svg", "taxi.svg", "van.svg"];
+const TRAFFIC_FILES = [
+  "blue.svg", "purple.svg", "white.svg", "taxi.svg", "van.svg",
+  "suv.svg", "suv.svg", "school-bus.svg",
+  "seventies-coupe.svg", "nineties-coupe.svg", "big-wing-coupe.svg", "hot-hatch.svg",
+];
+const TRAFFIC_TALLEST = 1.32; // height of the tallest one, the bus, as a share of its width
 
 const TRAFFIC_SPEED_MIN = 0.7; // 14 mph on the dash
 const TRAFFIC_SPEED_MAX = 4; // 80 mph
@@ -106,8 +111,8 @@ function updateTraffic(dt) {
 
   traffic = traffic.filter((other) => {
     const distance = 1 + other.ahead - road.distance;
-    // Gone once its roof is below the screen. The van is the tallest, just over its width.
-    const roof = roadY(distance) - roadHalfWidth(distance) * CAR_SIDE * 1.05;
+    // Gone once its roof is below the screen.
+    const roof = roadY(distance) - roadHalfWidth(distance) * CAR_SIDE * TRAFFIC_TALLEST;
     const isVisible = distance < TRAFFIC_END && roof < view.height;
     if (!isVisible) other.element.remove();
     return isVisible;
